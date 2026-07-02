@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta
+name="viewport"
+content=
+"width=device-width, initial-scale=1">
+
+<title>
+
+Student Analytics Dashboard
+
+</title>
+
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+<link
+rel="stylesheet"
+
+href=
+"https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<script
+src=
+"https://cdn.jsdelivr.net/npm/chart.js">
+
+</script>
+
+</head>
+
+<body>
+
+<div class="overlay">
+
+<header>
+
+<h1>
+
+<i
+class=
+"fa-solid fa-graduation-cap">
+
+</i>
+
+Student Performance Dashboard
+
+</h1>
+
+<p>
+
+Python • Flask • MySQL • Dashboard
+
+</p>
+
+</header>
+
+
+
+<section class="cards">
+
+<div class="card">
+
+<i
+class=
+"fa-solid fa-users">
+
+</i>
+
+<h2
+id=
+"studentsCount">
+
+0
+
+</h2>
+
+<p>
+
+Students
+
+</p>
+
+</div>
+
+
+
+<div class="card">
+
+<i
+class=
+"fa-solid fa-clock">
+
+</i>
+
+<h2
+id=
+"avgHours">
+
+0
+
+</h2>
+
+<p>
+
+Avg Hours
+
+</p>
+
+</div>
+
+
+
+<div class="card">
+
+<i
+class=
+"fa-solid fa-calendar-check">
+
+</i>
+
+<h2
+id=
+"avgAttendance">
+
+0
+
+</h2>
+
+<p>
+
+Avg Attendance
+
+</p>
+
+</div>
+
+
+
+<div class="card">
+
+<i
+class=
+"fa-solid fa-chart-line">
+
+</i>
+
+<h2
+id=
+"avgScore">
+
+0
+
+</h2>
+
+<p>
+
+Avg Score
+
+</p>
+
+</div>
+
+</section>
+
+
+
+<div class="search">
+
+<select
+id=
+"filterType">
+
+<option
+value=
+"student_id">
+
+Student ID
+
+</option>
+
+<option
+value=
+"Hours_Studied">
+
+Hours Studied
+
+</option>
+
+<option
+value=
+"Attendance">
+
+Attendance
+
+</option>
+
+<option
+value=
+"Previous_Scores">
+
+Score
+
+</option>
+
+</select>
+
+
+
+<input
+
+id=
+"search"
+
+placeholder=
+"Search Student"
+
+oninput=
+"searchStudent()"
+
+>
+
+
+
+<button
+onclick=
+"loadStudents()">
+
+Reset
+
+</button>
+
+</div>
+
+
+
+<div class="table-container">
+
+<table>
+
+<thead>
+
+<tr>
+
+<th>ID</th>
+
+<th>Hours</th>
+
+<th>Attendance</th>
+
+<th>Score</th>
+
+<th>Performance</th>
+
+<th>Recommendation</th>
+
+</tr>
+
+</thead>
+
+
+
+<tbody
+id=
+"tableBody">
+
+</tbody>
+
+</table>
+
+</div>
+
+
+
+<div class="chart-box">
+
+<h2>
+
+Performance Analytics
+
+</h2>
+
+<canvas
+id=
+"chart">
+
+</canvas>
+
+</div>
+
+
+
+</div>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+
+</body>
+
+</html>
